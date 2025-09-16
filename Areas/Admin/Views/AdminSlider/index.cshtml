@@ -1,0 +1,87 @@
+@model List<SliderGetModel>
+
+  @{
+    Layout = "_AdminLayout";
+  }
+  
+  <div class="container">
+        <div class="row">
+          <div class="card">
+            <div class="card-header">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="col-sm-10">
+                  <h5 class="mb-0">Sliderlar</h5>
+                </div>
+                <div class="col-sm-2 text-end">
+                  <a asp-action="Create" asp-controller="AdminSlider" class="btn btn-primary"
+                    ><i class="fas fa-plus me-2"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card-body">
+                <table class="table-responsive table table-stripped table-hover">
+                  <thead>
+                    <tr>
+                      <th style="width: 20px;">ID</th>
+                      <th style="width: 200px;">Resim</th>
+                      <th >Başlık</th>
+                      <th >aktif</th>
+                      <th>anasayfa</th>
+                      <th>İndex</th>
+                      <th style="width: 40px;"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @foreach (var slider in Model)
+                    {
+                        <tr>
+                          <td>@slider.Id</td>
+                          <td>
+                            @if (!string.IsNullOrEmpty(slider.ResimUrl))
+                            {
+                                <img src="~/img/@slider.ResimUrl" alt="Slider Resmi" class="img-fluid" style="max-width: 150px; max-height: 100px;" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">Resim yok</span>
+                            }
+                          </td>
+                          <td>@slider.Aciklama</td>
+                          <td> @if (slider.Aktif)
+                          {
+                              <i class="bi bi-check-circle text-success"></i>
+                          }
+                          else
+                          {
+                              <i class="bi bi-x-circle text-danger"></i>
+                          }</td>
+                          <td> @if (slider.Anasayfa)
+                          {
+                              <i class="bi bi-check-circle text-success"></i>
+                          }
+                          else
+                          {
+                              <i class="bi bi-x-circle text-danger"></i>
+                          }</td>
+                          <td>@slider.Index</td>
+                          <td>
+                            <div class="btn-group mr-2" role="group">
+                              <a asp-action="Edit" asp-controller="AdminSlider" asp-route-id="@slider.Id" class="btn btn-sm btn-primary">
+                                <i class="fas fa-pen-to-square"></i>
+                              </a>
+                              <a asp-action="Delete" asp-controller="AdminSlider" asp-route-id="@slider.Id" class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash"></i>
+                              </a>
+                            </div>
+                          </td>
+                        </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>

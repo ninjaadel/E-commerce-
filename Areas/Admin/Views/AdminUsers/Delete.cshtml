@@ -1,0 +1,57 @@
+@model dotnet_store.Models.AppUser
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Kullanıcı Sil
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-warning me-2"></i>
+                        <strong>Dikkat!</strong> Bu işlem geri alınamaz.
+                    </div>
+
+                    <p class="mb-3">Aşağıdaki kullanıcıyı silmek istediğinizden emin misiniz?</p>
+
+                    <div class="card bg-light">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-4"><strong>ID:</strong></div>
+                                <div class="col-sm-8">@Model.Id</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4"><strong>Ad Soyad:</strong></div>
+                                <div class="col-sm-8">@Model.AdSoyad</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4"><strong>Email:</strong></div>
+                                <div class="col-sm-8">@Model.Email</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-controller="AdminUsers" asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>İptal
+                        </a>
+                        
+                        <form asp-controller="AdminUsers" asp-action="DeleteConfirm" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?')">
+                                <i class="fas fa-trash me-2"></i>Evet, Sil
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Email Kontrolü";
+}
+
+<div class="container mt-4">
+    <h2>Email Kontrolü: @ViewBag.Email</h2>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Bu email ile kayıtlı kullanıcı sayısı: @ViewBag.Count</h4>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.Count > 1)
+                    {
+                        <div class="alert alert-danger">
+                            Bu email adresi ile birden fazla kullanıcı kayıtlı! Bu "Sequence contains more than one element" hatasının nedeni.
+                        </div>
+                    }
+                    else if (ViewBag.Count == 1)
+                    {
+                        <div class="alert alert-success">
+                            Bu email adresi ile tek kullanıcı kayıtlı.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            Bu email adresi ile kayıtlı kullanıcı bulunamadı.
+                        </div>
+                    }
+
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>UserName</th>
+                                <th>Email</th>
+                                <th>AdSoyad</th>
+                                <th>EmailConfirmed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in (List<dotnet_store.Models.AppUser>)ViewBag.Users)
+                            {
+                                <tr>
+                                    <td>@user.Id</td>
+                                    <td>@user.UserName</td>
+                                    <td>@user.Email</td>
+                                    <td>@user.AdSoyad</td>
+                                    <td>@user.EmailConfirmed</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+@model dotnet_store.Data.Order
+@{
+    Layout = "_siteLayout";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h2 class="card-title mb-4">Siparişiniz Tamamlandı!</h2>
+                    <p class="card-text">Sipariş No: <strong>@Model.Id</strong></p>
+                    <p class="card-text">Ad Soyad: <strong>@Model.AdSoyad</strong></p>
+                    <p class="card-text">Toplam Tutar: <strong>@Model.ToplamFiyat.ToString("C2")</strong></p>
+                    <p class="card-text">Siparişiniz başarıyla alındı. Teşekkür ederiz!</p>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Ana Sayfaya Dön</a>
+                </div>  
+            </div>
+        </div>
+    </div>
+</div>

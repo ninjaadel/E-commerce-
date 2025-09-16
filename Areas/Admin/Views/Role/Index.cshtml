@@ -1,0 +1,99 @@
+@model dotnet_store.Models.ViewModels.RoleViewModel
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<div class="container">
+        <div class="row mt-3">
+          <div class="col-4">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0 card-title">Yeni Rol Ekle</h5>
+              </div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <form method="post" asp-action="Create" asp-controller="Role">
+                    <input
+                      asp-for="NewRole.RoleAdi"
+                      type="text"
+                      class="form-control"
+                      placeholder="Rol Adı"
+                    />
+                    <span asp-validation-for="NewRole.RoleAdi" class="text-danger"></span>
+                    <button class="btn btn-primary mt-3 w-100">Ekle</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-8">
+            <div class="card">
+              <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="col-sm-12">
+                    <h5 class="mb-0">Roller</h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card-body">
+                  <table class="table-responsive table table-bordered">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Role Adı</th>
+                        <th>Kullancı sayısı</th>
+                        <th style="width: 80px"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @foreach (var role in Model.Roles)
+                      {
+                        <tr>
+                          <td>@role.Id</td>
+                          <td>
+                            @(!string.IsNullOrEmpty(role.RoleAdi) ? role.RoleAdi : role.Name)
+                            @{
+                              var roleName = (!string.IsNullOrEmpty(role.RoleAdi) ? role.RoleAdi : role.Name) ?? "";
+                              var isAdminRole = roleName.ToLower().Contains("admin");
+                            }
+                            @if (isAdminRole)
+                            {
+                              <span class="badge bg-warning ms-2">Protected</span>
+                            }
+                          </td>
+                          <td>
+                            @(Model.UserCounts.ContainsKey(role.Id) ? Model.UserCounts[role.Id] : 0)
+                          </td>
+                          <td class="text-center d-flex justify-content-between">
+                            <a asp-controller="Role" asp-action="Edit" asp-route-id="@role.Id" class="btn btn-sm btn-primary me-1">
+                              <i class="fas fa-pen-to-square text-white"></i>
+                            </a>
+                            @if (!isAdminRole)
+                            {
+                              <a asp-controller="Role" asp-action="Delete" asp-route-id="@role.Id" class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash text-white"></i>
+                              </a>
+                            }
+                            else
+                            {
+                              <button class="btn btn-sm btn-secondary disabled" title="Admin rolü silinemez">
+                                <i class="fas fa-lock text-white"></i>
+                              </button>
+                            }
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

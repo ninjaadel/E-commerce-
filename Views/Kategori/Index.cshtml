@@ -1,0 +1,37 @@
+@model List<KategoriGetModel>
+@{
+    Layout = "_siteLayout";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">Kategoriler</h2>
+            <div class="row">
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var kategori in Model)
+                    {
+                        <div class="col-md-4 mb-3">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">@kategori.KategoriAdi</h5>
+                                    <p class="card-text">@(kategori.UrunSayisi ?? 0) ürün</p>
+                                    <a asp-controller="Product" asp-action="List" asp-route-url="@kategori.Url" class="btn btn-primary">
+                                        Ürünleri Gör
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <p class="text-center">Kategori bulunamadı.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,126 @@
+@model SliderEditModel
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="col-sm-10">
+                        <h5 class="mb-0">Slider Düzenle</h5>
+                    </div>
+                    <div class="col-sm-2 text-end">
+                        <a asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-list me-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card-body">
+                    <form asp-controller="AdminSlider" asp-action="Edit" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="ResimAdi" />
+                        
+                        <div class="mb-3 row">
+                            <label asp-for="Aciklama" class="form-label col-sm-2">Açıklama</label>
+                            <div class="col-sm-10">
+                                <textarea class="form-control" rows="3" asp-for="Aciklama"></textarea>
+                                <span asp-validation-for="Aciklama" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="Resim" class="form-label col-sm-2">Resim</label>
+                            <div class="col-sm-10">
+                                <!-- Mevcut resim önizleme -->
+                                @if (!string.IsNullOrEmpty(Model.ResimAdi))
+                                {
+                                    <div class="mb-2">
+                                        <img id="currentImage" src="~/img/@Model.ResimAdi" alt="Mevcut Resim" 
+                                             class="img-fluid border rounded" style="max-width: 200px; max-height: 150px;" />
+                                        <p class="small text-muted mt-1">Mevcut Resim</p>
+                                    </div>
+                                }
+
+                                <input type="file" class="form-control" asp-for="Resim" 
+                                       accept="image/*" onchange="previewImage(this)" />
+                                <span asp-validation-for="Resim" class="text-danger"></span>
+                                
+                                <!-- Yeni resim önizleme -->
+                                <div id="imagePreview" class="mt-2" style="display: none;">
+                                    <img id="preview" class="img-fluid border rounded" 
+                                         style="max-width: 200px; max-height: 150px;" />
+                                    <p class="small text-muted mt-1">Yeni Resim Önizleme</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="Index" class="form-label col-sm-2">Sıra</label>
+                            <div class="col-sm-10">
+                                <input type="number" class="form-control" asp-for="Index" placeholder="Index" />
+                                <span asp-validation-for="Index" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="Aktif" class="form-label col-sm-2">Aktif</label>
+                            <div class="col-sm-10">
+                                <div class="form-check form-check-inline">
+                                    <input type="radio" class="form-check-input" value="true" asp-for="Aktif" />
+                                    <label class="form-check-label">Evet</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input type="radio" class="form-check-input" value="false" asp-for="Aktif" />
+                                    <label class="form-check-label">Hayır</label>
+                                </div>
+                                <span asp-validation-for="Aktif" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Güncelle</button>
+                        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        function previewImage(input) {
+            const preview = document.getElementById('preview');
+            const previewDiv = document.getElementById('imagePreview');
+            const currentImage = document.getElementById('currentImage');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    previewDiv.style.display = 'block';
+                    
+                    // Mevcut resmi gizle
+                    if (currentImage) {
+                        currentImage.style.opacity = '0.5';
+                    }
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                previewDiv.style.display = 'none';
+                
+                // Mevcut resmi tekrar göster
+                if (currentImage) {
+                    currentImage.style.opacity = '1';
+                }
+            }
+        }
+    </script>
+}

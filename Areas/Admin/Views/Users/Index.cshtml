@@ -1,0 +1,88 @@
+@model List<dotnet_store.Models.AppUser>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+}
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <h2><i class="fas fa-users"></i> Kullanıcı Yönetimi</h2>
+    </div>
+    <div class="col-md-6 text-end">
+        <a asp-action="Create" class="btn btn-success">
+            <i class="fas fa-plus"></i> Yeni Kullanıcı
+        </a>
+    </div>
+</div>
+
+@if (TempData["mesaj"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["mesaj"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["hata"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["hata"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Kullanıcı Adı</th>
+                            <th>E-posta</th>
+                            <th>Ad Soyad</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>@user.Id</td>
+                                <td>@user.UserName</td>
+                                <td>@user.Email</td>
+                                <td>@user.AdSoyad</td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@user.Id" 
+                                           class="btn btn-sm btn-primary" title="Düzenle">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a asp-action="Roles" asp-route-id="@user.Id" 
+                                           class="btn btn-sm btn-info" title="Roller">
+                                            <i class="fas fa-user-tag"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@user.Id" 
+                                           class="btn btn-sm btn-danger" title="Sil">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center p-4">
+                <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                <h5>Henüz kullanıcı bulunmuyor</h5>
+                <p class="text-muted">İlk kullanıcıyı oluşturmak için yukarıdaki "Yeni Kullanıcı" butonunu kullanın.</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,92 @@
+
+<div id="topbar" class="container">
+      <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+        <div class="container-fluid">
+          <div class="row w-100 align-items-center">
+            <!-- Brand -->
+            <div class="col-6 col-md-3 col-lg-2">
+              <span class="navbar-brand mb-0 text-primary"
+                ><i class="fa-solid fa-truck"></i> E-commerce</span
+              >
+            </div>
+
+            <!-- Search Bar -->
+            <div
+              class=" col-md-6 col-lg-8 order-3 order-md-2 mt-2 mt-md-0"
+            >
+              <form asp-controller="Product" asp-action="List" method="get" class="mx-auto" style="max-width: 500px">
+                <div class="input-group">
+                  <input
+                    name="q"
+                    type="text"
+                    class="form-control"
+                    placeholder="Anahtar kelime"
+                    aria-label="Arama"
+                    value="@ViewBag.SearchTerm"
+                  />
+                  <button class="btn btn-primary" type="submit" id="button-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- User Menu -->
+            <div class="col-6 col-md-3 col-lg-2 order-2 order-md-3">
+              <ul class="navbar-nav d-flex flex-row justify-content-end">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+
+                  @if (User.IsInRole("Admin"))
+                  {
+                    <li class="nav-item">
+                      <a asp-area="Admin" asp-controller="Admin" asp-action="Index" class="nav-link">
+                        <i class="fa-solid fa-user-shield"></i> Admin
+                      </a>
+                    </li>
+                  }
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      <i class="fa-solid fa-user text-primary"></i> @User.Identity.Name
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li><a class="dropdown-item" asp-controller="Account" asp-action="EditUser"><i class="fa-solid fa-user text-primary"></i> Hesabım</a></li>
+                      <li><a class="dropdown-item" href="#"><i class="fa-solid fa-list text-primary"></i> Listem</a></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                          <button type="submit" class="dropdown-item border-0 bg-transparent">
+                            <i class="fa-solid fa-sign-out-alt"></i> Çıkış
+                          </button>
+                        </form>
+                      </li>
+                    </ul>
+                  </li>
+                }
+                else
+                {
+                  <li class="nav-item">
+                    <a asp-controller="Account" asp-action="Login" class="nav-link">
+                      <i class="fa-solid fa-sign-in-alt"></i> Giriş
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a asp-controller="Account" asp-action="Create" class="nav-link">
+                      <i class="fa-solid fa-user-plus"></i> Kayıt Ol
+                    </a>
+                  </li>
+                }
+                <li class="nav-item">
+                <a class="nav-link d-flex align-items-center" asp-controller="Card" asp-action="Index">
+                  <i class="fa-solid fa-basket-shopping text-primary"></i>
+                  <span class="d-none d-lg-inline ms-1 text-primary"
+                    >Sepet</span
+                  >
+                </a>
+                </li>
+              </ul>
+          </div>
+          </div>
+        </div>
+      </nav>
+    </div>

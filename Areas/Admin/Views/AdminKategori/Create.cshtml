@@ -1,0 +1,42 @@
+@model KategoriCreateModel
+@{
+    Layout = "_AdminLayout";  
+}
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="col-sm-10">
+              <h5 class="mb-0">Kategori Ekle</h5>
+            </div>
+            <div class="col-sm-2 text-end">
+              <a asp-area="Admin" asp-controller="AdminKategori" asp-action="Index" class="btn btn-primary">
+                <i class="fas fa-list me-2"></i>Liste
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          
+          <form asp-area="Admin" asp-controller="AdminKategori" asp-action="Create" method="post">
+          
+            <div class="mb-3">
+              <label asp-for="KategoriAdi" class="form-label"></label>
+              <input asp-for="KategoriAdi" class="form-control"  />
+              <span asp-validation-for="KategoriAdi" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+              <label asp-for="Url" class="form-label"></label>
+              <input asp-for="Url" class="form-control"  />
+              <span asp-validation-for="Url" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Ekle</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

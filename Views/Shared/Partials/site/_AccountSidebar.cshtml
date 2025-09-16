@@ -1,0 +1,16 @@
+<div class="col-md-3">
+    <div class="list-group">
+        <a asp-controller="Account" asp-action="EditUser" 
+           class="list-group-item list-group-item-action @(ViewContext.RouteData.Values["Action"]?.ToString() == "EditUser" ? "active" : "")">
+            <i class="fas fa-user me-2"></i>Hesap Bilgileri
+        </a>
+        <a asp-controller="Account" asp-action="ChangePassword" 
+           class="list-group-item list-group-item-action @(ViewContext.RouteData.Values["Action"]?.ToString() == "ChangePassword" ? "active" : "")">
+            <i class="fas fa-lock me-2"></i>Şifre Değiştir
+        </a>
+        <a asp-controller="Order" asp-action="OrderList" 
+           class="list-group-item list-group-item-action @(ViewContext.RouteData.Values["Action"]?.ToString() == "OrderList" ? "active" : "")">
+            <i class="fas fa-box me-2"></i>sipariş listem
+        </a>
+    </div>
+</div>

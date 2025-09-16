@@ -1,0 +1,67 @@
+@model AppUser
+@{
+    ViewBag.Title = "Kullanıcı Sil";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="fa-solid fa-user-minus"></i> Kullanıcı Sil
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <strong>Dikkat!</strong> Bu işlem geri alınamaz. Kullanıcıyı silmek istediğinizden emin misiniz?
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6>Kullanıcı Bilgileri:</h6>
+                            <ul class="list-unstyled">
+                                <li><strong>ID:</strong> @Model.Id</li>
+                                <li><strong>Kullanıcı Adı:</strong> @Model.UserName</li>
+                                <li><strong>Email:</strong> @Model.Email</li>
+                                <li><strong>Ad Soyad:</strong> @Model.AdSoyad</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Kullanıcı Rolleri:</h6>
+                            @if (ViewBag.UserRoles != null && ((List<string>)ViewBag.UserRoles).Any())
+                            {
+                                <ul class="list-unstyled">
+                                    @foreach (var role in (List<string>)ViewBag.UserRoles)
+                                    {
+                                        <li>
+                                            <span class="badge bg-primary">@role</span>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <p class="text-muted">Bu kullanıcının atanmış rolü bulunmamaktadır.</p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <form asp-action="DeleteConfirm" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?')">
+                                <i class="fa-solid fa-trash"></i> Evet, Sil
+                            </button>
+                        </form>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fa-solid fa-arrow-left"></i> İptal
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

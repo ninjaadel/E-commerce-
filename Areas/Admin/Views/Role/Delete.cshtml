@@ -1,0 +1,50 @@
+@model AppRole
+@{
+    Layout = "_AdminLayout";
+}
+
+ <div class="container">
+        <div class="row">
+          <div class="card">
+            <div class="card-header">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="col-sm-10">
+                  <h5 class="mb-0">Rol Sil</h5>
+                </div>
+                <div class="col-sm-2 text-end">
+                  <a asp-controller="Role" asp-action="Index" class="btn btn-primary">
+                    <i class="fas fa-arrow-left me-2"></i> Geri Dön
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card-body">
+                <form asp-action="DeleteConfirm" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="mb-3">
+                        <label asp-for="RoleAdi" class="form-label"></label>
+                        <input asp-for="RoleAdi" class="form-control" readonly />
+                    </div>
+                    <div class="mb-3">
+                        @foreach (var user in ViewBag.Users)
+                        {
+                            <span class="badge bg-secondary me-1">@user.UserName</span>
+                        }
+
+                        @if (ViewBag.Users.Count > 0)
+                        {
+                            <p class="text-danger">Bu rolü kullanan kullanıcılar var. Önce kullanıcıları başka role atayın.</p>
+                        }
+                        else
+                        {
+                             <button type="submit" class="btn btn-danger" asp-action="DeleteConfirm" asp-route-id="@Model.Id" asp-controller="Role">Sil</button>
+                        }
+
+                    </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>

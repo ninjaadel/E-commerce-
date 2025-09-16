@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Kullanıcı Kontrolü";
+}
+
+<div class="container mt-4">
+    <h2>Kullanıcı Veritabanı Kontrolü</h2>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Toplam Kullanıcı Sayısı: @ViewBag.UserCount</h4>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.DuplicateEmails != null && ((IEnumerable<IGrouping<string, dotnet_store.Models.AppUser>>)ViewBag.DuplicateEmails).Any())
+                    {
+                        <div class="alert alert-warning">
+                            <h5>Duplikat Email Adresleri Bulundu!</h5>
+                            @foreach (var group in (IEnumerable<IGrouping<string, dotnet_store.Models.AppUser>>)ViewBag.DuplicateEmails)
+                            {
+                                <div class="mb-3">
+                                    <strong>Email: @group.Key</strong> (@group.Count() kullanıcı)
+                                    <ul>
+                                        @foreach (var user in group)
+                                        {
+                                            <li>ID: @user.Id, UserName: @user.UserName, AdSoyad: @user.AdSoyad</li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-success">
+                            Duplikat email adresi bulunamadı.
+                        </div>
+                    }
+
+                    <h5>Tüm Kullanıcılar:</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>UserName</th>
+                                <th>Email</th>
+                                <th>AdSoyad</th>
+                                <th>EmailConfirmed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in (List<dotnet_store.Models.AppUser>)ViewBag.AllUsers)
+                            {
+                                <tr>
+                                    <td>@user.Id</td>
+                                    <td>@user.UserName</td>
+                                    <td>@user.Email</td>
+                                    <td>@user.AdSoyad</td>
+                                    <td>@user.EmailConfirmed</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

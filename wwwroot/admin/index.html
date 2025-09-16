@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css"
+      integrity="sha512-2bBQCjcnw658Lho4nlXJcc6WkV/UxpE/sAokbXPxQNGqmNdQrWqtw26Ns9kFF/yG792pKR1Sx8/Y1Lf1XN4GKA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container">
+          <a href="#" class="navbar-brand">Admin</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navmenu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse items-center" id="navmenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a href="kategori.html" class="nav-link">Kategoriler</a>
+              </li>
+              <li class="nav-item">
+                <a href="urun.html" class="nav-link">Ürün</a>
+              </li>
+              <li class="nav-item">
+                <a href="sliderlar.html" class="nav-link">Slider</a>
+              </li>
+              <li class="nav-item">
+                <a href="role.html" class="nav-link">Role</a>
+              </li>
+              <li class="nav-item">
+                <a href="kullanici.html" class="nav-link">Kullanıcı</a>
+              </li>
+              <li class="nav-item">
+                <a href="siparis.html" class="nav-link">Sipariş</a>
+              </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item dropdown">
+                <a
+                  href="#"
+                  class="nav-link dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  >Adel İurchenko</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a href="hesabim.html" class="dropdown-item">Hesabım</a>
+                  </li>
+                  <li>
+                    <a href="login.html" class="dropdown-item">Çıkış</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a href="login.html" class="nav-link">Giriş</a>
+              </li>
+              <li class="nav-item">
+                <a href="login.html" class="nav-link">Çıkış</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="container-fluid">
+        <div class="row m-4">
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div
+              class="border-left-danger shadow py-4 px-3 bg-white rounded d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <div class="fs-5 text-uppercase text-md text-primary">
+                  Satış
+                </div>
+                <div class="h5 mb-0 fw-bold">40.000 ₺</div>
+              </div>
+              <div>
+                <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div
+              class="border-left-warning shadow py-4 px-3 bg-white rounded d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <div class="fs-5 text-uppercase text-sm text-primary">
+                  Sipariş
+                </div>
+                <div class="h5 mb-0 font-weight-bold">212</div>
+              </div>
+              <div>
+                <i class="fas fa-truck fa-2x text-gray-300"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div
+              class="border-left-success shadow py-4 px-3 bg-white rounded d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <div class="fs-5 text-uppercase text-md text-warning">Ürün</div>
+                <div class="h5 mb-0 font-weight-bold">783</div>
+              </div>
+              <div>
+                <i class="fa-solid fa-list fa-2x text-gray-300"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6 mb-4">
+            <div
+              class="border-left-info shadow py-4 px-3 bg-white rounded d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <div class="fs-5 text-uppercase text-md text-warning">
+                  Mesaj
+                </div>
+                <div class="h5 mb-0 font-weight-bold">431</div>
+              </div>
+              <div>
+                <i class="fas fa-comments fa-2x text-gray-300"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="card shadow mb-4">
+              <div class="card-header">
+                <h3 class="mb-0">Son siparişler</h3>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-striped table-bordered w-100 mb-0">
+                    <thead class="table-secondary">
+                      <tr>
+                        <th>Order Id</th>
+                        <th>userName</th>
+                        <th>Total</th>
+                        <th>date</th>
+                        <th>State</th>
+                        <th style="width: 20px"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>John Doe</td>
+                        <td>100.00 ₺</td>
+                        <td>2023-10-01</td>
+                        <td>Completed</td>
+                        <td>
+                          <button class="btn btn-sm btn-primary">
+                            <i class="fas fa-pen-to-square"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Jane Smith</td>
+                        <td>200.00 ₺</td>
+                        <td>2023-10-02</td>
+                        <td>Pending</td>
+                        <td>
+                          <button class="btn btn-sm btn-primary">
+                            <i class="fas fa-pen-to-square"></i>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>Michael Johnson</td>
+                        <td>150.00 ₺</td>
+                        <td>2023-10-03</td>
+                        <td>Completed</td>
+                        <td>
+                          <a href="#" class="btn btn-sm btn-primary">
+                            <i class="fas fa-pen-to-square text-white"></i>
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>Michael Johnson</td>
+                        <td>150.00 ₺</td>
+                        <td>2023-10-03</td>
+                        <td>Completed</td>
+                        <td>
+                          <a href="#" class="btn btn-sm btn-primary">
+                            <i class="fas fa-pen-to-square text-white"></i>
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>Michael Johnson</td>
+                        <td>150.00 ₺</td>
+                        <td>2023-10-03</td>
+                        <td>Completed</td>
+                        <td>
+                          <a href="#" class="btn btn-sm btn-primary">
+                            <i class="fas fa-pen-to-square text-white"></i>
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>Michael Johnson</td>
+                        <td>150.00 ₺</td>
+                        <td>2023-10-03</td>
+                        <td>Completed</td>
+                        <td>
+                          <a href="#" class="btn btn-sm btn-primary">
+                            <i class="fas fa-pen-to-square text-white"></i>
+                          </a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>Adel Iurchenko</td>
+                        <td>188 ₺</td>
+                        <td>2023-10-03</td>
+                        <td>on hold</td>
+                        <td>
+                          <a href="#" class="btn btn-sm btn-primary">
+                            <i class="fas fa-pen-to-square text-white"></i>
+                          </a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,277 @@
+@{
+    Layout = "_AdminLayout";
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="welcome-header mb-4">
+                <h1 class="display-4 text-white">
+                    <i class="fas fa-tachometer-alt me-3"></i>Admin Panel Dashboard
+                </h1>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <p class="lead text-light">
+                        Hoş geldiniz, <strong>@User.Identity.Name</strong>
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 mt-3">
+                        <a asp-area="" asp-controller="Account" asp-action="EditUser" class="btn btn-light btn-sm">
+                            <i class="fa-solid fa-user"></i> Hesabım
+                        </a>
+                        <a asp-area="" asp-controller="Account" asp-action="ChangePassword" class="btn btn-outline-light btn-sm">
+                            <i class="fa-solid fa-key"></i> Şifre Değiştir
+                        </a>
+                        <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-light btn-sm">
+                            <i class="fa-solid fa-home"></i> Ana Sayfa
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <p class="lead text-light">Yönetim paneline hoş geldiniz</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Kullanıcı Yönetimi -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 card-hover">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-users fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title">Kullanıcı Yönetimi</h5>
+                    <p class="card-text text-muted">
+                        Kullanıcıları yönet, roller ata
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-users me-2"></i>Kullanıcılar
+                        </a>
+                        <a asp-area="Admin" asp-controller="Role" asp-action="Index" class="btn btn-outline-primary">
+                            <i class="fas fa-user-tag me-2"></i>Roller
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ürün Yönetimi -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 card-hover">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-shopping-bag fa-3x text-success"></i>
+                    </div>
+                    <h5 class="card-title">Ürün Yönetimi</h5>
+                    <p class="card-text text-muted">
+                        Ürünler ve kategorileri yönet
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a asp-area="Admin" asp-controller="AdminProduct" asp-action="Index" class="btn btn-success">
+                            <i class="fas fa-box me-2"></i>Ürünler
+                        </a>
+                        <a asp-area="Admin" asp-controller="AdminKategori" asp-action="Index" class="btn btn-outline-success">
+                            <i class="fas fa-tags me-2"></i>Kategoriler
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- İçerik Yönetimi -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 card-hover">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-images fa-3x text-warning"></i>
+                    </div>
+                    <h5 class="card-title">İçerik Yönetimi</h5>
+                    <p class="card-text text-muted">
+                        Slider ve site içeriği
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a asp-area="Admin" asp-controller="AdminSlider" asp-action="Index" class="btn btn-warning">
+                            <i class="fas fa-images me-2"></i>Slider
+                        </a>
+                        <a href="#" class="btn btn-outline-warning">
+                            <i class="fas fa-newspaper me-2"></i>Sayfalar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sistem -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 card-hover">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-cog fa-3x text-info"></i>
+                    </div>
+                    <h5 class="card-title">Sistem</h5>
+                    <p class="card-text text-muted">
+                        Sistem ayarları ve raporlar
+                    </p>
+                    <div class="d-grid gap-2">
+                        <a href="#" class="btn btn-info">
+                            <i class="fas fa-chart-bar me-2"></i>Raporlar
+                        </a>
+                        <a href="#" class="btn btn-outline-info">
+                            <i class="fas fa-cog me-2"></i>Ayarlar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- İstatistikler -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="mb-4 text-dark">
+                <i class="fas fa-chart-line me-2"></i>Sistem İstatistikleri
+            </h3>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="stat-card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0" id="totalUsers">-</h4>
+                            <small>Toplam Kullanıcı</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-users fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="stat-card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0" id="totalProducts">-</h4>
+                            <small>Toplam Ürün</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-box fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="stat-card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0" id="totalCategories">-</h4>
+                            <small>Kategoriler</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-tags fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="stat-card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0" id="totalOrders">-</h4>
+                            <small>Siparişler</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-shopping-cart fa-2x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.welcome-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.card-hover {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.stat-card {
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+.fas {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover .fas {
+    transform: scale(1.1);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+</style>
+
+@section Scripts {
+    <script>
+        // Dinamik istatistikler için AJAX çağrıları
+        $(document).ready(function() {
+            loadStatistics();
+        });
+
+        function loadStatistics() {
+            // Burada gerçek API çağrıları yapılacak
+            // Şimdilik örnek değerler
+            setTimeout(function() {
+                $('#totalUsers').text('150');
+                $('#totalProducts').text('45');
+                $('#totalCategories').text('8');
+                $('#totalOrders').text('127');
+            }, 500);
+        }
+    </script>
+}

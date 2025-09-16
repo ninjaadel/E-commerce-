@@ -1,0 +1,165 @@
+/* Ürün ana görseli çerçevesi */
+.product-frame {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  transition: border-color 0.2s;
+  box-shadow: none;
+}
+.product-frame:hover {
+  border-color: #b36fd6;
+  box-shadow: none;
+}
+
+/* Küçük görseller çerçevesi */
+.thumb-frame {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+  box-shadow: none;
+}
+.thumb-frame:hover {
+  border-color: #b36fd6;
+  box-shadow: none;
+}
+/* Footer sosyal medya ikonları */
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.5rem;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
+}
+.footer-social:hover {
+  background: #fff;
+  color: var(--primary-color);
+  text-decoration: none;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.12);
+}
+:root {
+  --primary-color: #6c086d;
+  --secondary-color: #6c757d;
+}
+
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.bg-primary .btn-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.bg-secondary {
+  background-color: var(--secondary-color) !important;
+}
+
+/* Carousel responsive height */
+#mainCarousel {
+  height: 350px;
+}
+
+@media screen and (max-width: 768px) {
+  #mainCarousel {
+    height: 200px;
+  }
+}
+
+/* Card kalp ikonu hover efekti */
+.fav-icon {
+  transition: color 0.2s;
+  color: #b36fd6;
+}
+.fav-icon:hover {
+  color: #e63946;
+}
+.fav-icon.filled,
+.fav-icon:active {
+  color: #e63946;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  background: #f3e6f5;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-color), #b36fd6 80%);
+  border-radius: 8px;
+  border: 2px solid #f3e6f5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #b36fd6, var(--primary-color) 80%);
+}
+::-webkit-scrollbar-track {
+  background: #f3e6f5;
+  border-radius: 8px;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary-color) #f3e6f5;
+}
+
+/* List-group özel scrollbar (daha belirgin) */
+.list-group {
+  scrollbar-width: auto;
+  scrollbar-color: #b36fd6 #f3e6f5;
+}
+.list-group::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #b36fd6, var(--primary-color) 80%);
+}
+
+.img-wrapper {
+  position: relative;
+  padding: 10px;
+}
+.img-wrapper span {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(3, 255, 255, 0.8);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.bg-light-card {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumb li {
+  background-color: transparent;
+  padding: 0.5rem 0;
+  display: inline-block;
+  margin-bottom: 0;
+  text-decoration: none;
+}
+
+.breadcrumb a {
+  color: white;
+  text-decoration: none;
+}
+
+.img-fluid2 {
+  object-fit: container;
+  width: 100%;
+  height: auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}

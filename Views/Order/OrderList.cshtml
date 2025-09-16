@@ -1,0 +1,62 @@
+@model IEnumerable<dotnet_store.Data.Order>
+@{
+    Layout = "_siteLayout";
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        @await Html.PartialAsync("Partials/site/_AccountSidebar")
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user me-2"></i>Siparişlerim
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="orderAccordion">
+                        @foreach (Order order in Model)
+                        {
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="heading-@order.Id">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-@order.Id" aria-expanded="false" aria-controls="collapse-@order.Id">
+                                        Sipariş No: @order.Id - Tarih: @order.SiparisTarihi.ToString("dd/MM/yyyy")
+                                    </button>
+                                </h2>
+                                <div id="collapse-@order.Id" class="accordion-collapse collapse" aria-labelledby="heading-@order.Id" data-bs-parent="#orderAccordion">
+                                    <div class="accordion-body">
+                                        <strong>Ad Soyad:</strong> @order.AdSoyad <br />
+                                        <strong>Adres:</strong> @order.AdresSatiri, @order.Sehir, @order.PostaKodu <br />
+                                        <strong>Telefon:</strong> @order.Telefon <br />
+                                        <strong>Toplam Fiyat:</strong> @order.ToplamFiyat.ToString("N2", new System.Globalization.CultureInfo("tr-TR")) TL <br />
+                                        <strong>Sipariş Notu:</strong> @order.SiparisNotu <br />
+                                        <hr />
+                                        <strong>Ürünler:</strong>
+                                        <ul>
+                                            @foreach (var item in order.OrderItems)
+                                            {
+                                                <li>
+                                                    @item.Product.Name - @item.Miktar adet - @item.Fiyat.ToString("N2", new System.Globalization.CultureInfo("tr-TR")) TL
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

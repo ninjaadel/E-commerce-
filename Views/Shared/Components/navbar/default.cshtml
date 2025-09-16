@@ -1,0 +1,101 @@
+@model List<Kategori>
+
+<nav class="navbar navbar-expand-lg bg-primary navbar-dark mb-2">
+  <div class="container">
+    <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+      <i class="fas fa-store me-2"></i>Store
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent2">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarContent2">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" asp-controller="Home" asp-action="Index">
+            <i class="fas fa-home me-1"></i>Ana Sayfa
+          </a>
+        </li>
+        
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-tags me-1"></i>Kategoriler
+          </a>
+          <ul class="dropdown-menu">
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var kategori in Model)
+                {
+                  <li>
+                    <a class="dropdown-item" asp-route="product_category" asp-route-url="@kategori.Url">
+                      @kategori.KategoriAdi
+                    </a>
+                  </li>
+                }
+                <li><hr class="dropdown-divider"></li>
+            }
+            <li>
+              <a class="dropdown-item" asp-controller="Kategori" asp-action="Index">
+                <i class="fas fa-list me-1"></i>Tüm Kategoriler
+              </a>
+            </li>
+          </ul>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" asp-controller="Product" asp-action="List">
+            <i class="fas fa-box me-1"></i>Tüm Ürünler
+          </a>
+        </li>
+        
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-phone me-1"></i>İletişim
+          </a>
+        </li>
+      </ul>
+      
+      <div class="d-flex align-items-center">
+        <form class="d-flex me-3" method="get" asp-controller="Product" asp-action="List">
+          <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Ara" value="@ViewBag.SearchTerm" />
+          <button class="btn btn-sm btn-outline-light" type="submit">
+            <i class="fas fa-search"></i>
+          </button>
+        </form>
+        
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fas fa-user me-1"></i>Hesap
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">
+                <i class="fas fa-sign-in-alt me-1"></i>Giriş Yap
+              </a></li>
+              <li><a class="dropdown-item" href="#">
+                <i class="fas fa-user-plus me-1"></i>Kayıt Ol
+              </a></li>
+              <li><a class="dropdown-item" href="#">
+                <i class="fas fa-user-cog me-1"></i>Hesabım
+              </a></li>
+              <li><a class="dropdown-item" href="#">
+                <i class="fas fa-heart me-1"></i>Favorilerim
+              </a></li>
+              <li><a class="dropdown-item" href="#">
+                <i class="fas fa-shopping-bag me-1"></i>Siparişlerim
+              </a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="fas fa-shopping-cart me-1"></i>
+              Sepet <span class="badge bg-light text-dark">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

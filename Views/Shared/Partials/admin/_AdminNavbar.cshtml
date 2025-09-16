@@ -1,0 +1,114 @@
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container">
+          <a asp-area="Admin" asp-controller="Admin" asp-action="Index" class="navbar-brand">
+            <i class="fas fa-tachometer-alt me-2"></i>Admin Panel
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navmenu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse items-center" id="navmenu">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a asp-controller="Home" asp-action="Index" class="nav-link">
+                  <i class="fas fa-home me-1"></i>Ana Sayfa
+                </a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  <i class="fas fa-users me-1"></i>Kullanıcı Yönetimi
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a asp-area="Admin" asp-controller="Users" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-users me-1"></i>Kullanıcılar
+                  </a></li>
+                  <li><a asp-area="Admin" asp-controller="Role" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-user-tag me-1"></i>Roller
+                  </a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  <i class="fas fa-shopping-bag me-1"></i>Ürün Yönetimi
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a asp-controller="Kategori" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-tags me-1"></i>Kategoriler
+                  </a></li>
+                  <li><a asp-controller="Product" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-box me-1"></i>Ürünler
+                  </a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a asp-area="Admin" asp-controller="AdminProduct" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-boxes me-1"></i>Admin Ürün
+                  </a></li>
+                  <li><a asp-area="Admin" asp-controller="AdminKategori" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-list me-1"></i>Admin Kategori
+                  </a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  <i class="fas fa-cog me-1"></i>Site Yönetimi
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a asp-area="Admin" asp-controller="AdminSlider" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-images me-1"></i>Slider
+                  </a></li>
+                  <li><a asp-controller="Account" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-user-circle me-1"></i>Hesaplar
+                  </a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a asp-controller="Home" asp-action="Index" class="dropdown-item">
+                    <i class="fas fa-home me-1"></i>Ana Sayfa
+                  </a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a asp-controller="Home" asp-action="Index" class="nav-link">
+                  <i class="fas fa-shopping-cart me-1"></i>Siparişler
+                </a>
+              </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a asp-controller="Home" asp-action="Index" class="nav-link">
+                  <i class="fas fa-external-link-alt me-1"></i>Siteye Git
+                </a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  href="#"
+                  class="nav-link dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  ><i class="fas fa-user me-1"></i>Admin</a
+                >
+                <ul class="dropdown-menu">
+                  <li>
+                    <a href="#" class="dropdown-item">
+                      <i class="fas fa-user-cog me-1"></i>Profil Ayarları
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" class="dropdown-item">
+                      <i class="fas fa-key me-1"></i>Şifre Değiştir
+                    </a>
+                  </li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li>
+                    <a href="#" class="dropdown-item text-danger">
+                      <i class="fas fa-sign-out-alt me-1"></i>Çıkış Yap
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>

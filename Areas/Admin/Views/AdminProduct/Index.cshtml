@@ -1,0 +1,101 @@
+@using dotnet_store.Models
+@model List<Product>
+@{
+  Layout = "_AdminLayout";
+}
+
+@if (TempData["mesaj"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show m-3" role="alert">
+        @TempData["mesaj"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container mt-4">
+    <div class="col-12">
+   <div class="row"></div>
+          <div class="card">
+            <div class="card-header">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="col-sm-10">
+                  <h5 class="mb-0">Ürünler</h5>
+                </div>
+                <div class="col-sm-2 text-end">
+                  <a asp-area="Admin" asp-controller="AdminProduct" asp-action="Create" class="btn btn-primary"
+                    ><i class="fas fa-plus me-2"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card-body">
+                <form method="get" asp-area="Admin" asp-controller="AdminProduct" asp-action="Index">
+                  <div class="mb-3 input-group">  
+                    <select name="kategoriId" class="form-select" asp-items="ViewBag.Kategoriler">
+                      <option value="">Tüm Kategoriler</option>
+                    </select>
+                    <button class="btn btn-primary" type="submit">
+                      <i class="fas fa-search"></i>
+                    </button>
+                  </div>
+                </form>
+                @if (Model.Count == 0)
+                {
+                    <div class="alert alert-info">Bu kategoride ürün bulunmamaktadır.</div>
+                }
+                else
+                {<table class="table-responsive table table-stripped table-hover">
+                  <thead>
+                    <tr>
+                      <th style="width: 20px;">ID</th>
+                      <th style="width: 80px;">Resim</th>
+                      <th>Ürün Adı</th>
+                      <th>Fiyat</th>
+                      <th>Aktif</th>
+                      <th style="width: 120px;">İşlemler</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  @foreach (var product in Model)
+                  {
+                      <tr>
+                        <td>@product.Id</td>
+                        <td><img src="~/img/@product.Image" alt="Ürün Resmi" class="img-fluid" style="width: 50px; height: 50px; object-fit: cover;" /></td>
+                        <td>@product.Name</td>
+                        <td>@product.Price ₺</td>
+                        <td>
+                          @if (product.Aktif)
+                          {
+                              <i class="bi bi-check-circle text-success"></i>
+                          }
+                          else
+                          {
+                              <i class="bi bi-x-circle text-danger"></i>
+                          }
+                        </td>
+                        <td>
+                          <div class="btn-group" role="group">
+                            <a asp-area="Admin" asp-controller="AdminProduct" asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-primary me-1">
+                              <i class="fas fa-pen-to-square"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="AdminProduct"  asp-route-kategoriId="@product.KategoriId" class="btn btn-sm btn-success me-1">
+                              <i class="bi bi-plus-circle"></i>
+                            </a>
+                            <a asp-area="Admin" asp-controller="AdminProduct" asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-danger">
+                              <i class="fas fa-trash"></i>
+                            </a>
+                          </div>
+                        </td>
+                      </tr>
+                  }
+                    
+                    
+                  </tbody>
+                 
+                </table>}
+              </div>
+            </div>
+          </div>
+        </div>
+</div>
